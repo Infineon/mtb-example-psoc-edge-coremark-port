@@ -31,8 +31,8 @@ extern uint32_t Region$$Table$$Limit;
 typedef  void(*pGenericFunction)(uint8_t *pSrc, uint8_t* pDst, uint32_t len);     /* typedef for the generic function pointers */
 #endif
 
-#define CY_SYSINT_EWIC_CTL            (0xE0047000U)      /**< EWIC control register */
-#define CY_SYSINT_EWIC_ENABLE_MSK     (0x1U)           /**< EWIC enable mask */
+#define CY_SYSINT_EWIC_CTL            (0xE0047000U)    /**< EWIC control register */
+#define CY_SYSINT_EWIC_ENABLE_MSK     (0x1U)            /**< EWIC enable mask */
 
 __WEAK void Reset_Handler(void);
 void MemManage_Handler(void);
@@ -108,7 +108,7 @@ void Cy_RuntimeInit(void)
 
 __asm(".global SysLib_FaultHandler\n");
 
-void SysLib_FaultHandler(uint32_t const *faultStackAddr)
+__attribute__((used)) void SysLib_FaultHandler(uint32_t const *faultStackAddr)
 {
     Cy_SysLib_FaultHandler(faultStackAddr);
 }
@@ -125,7 +125,6 @@ void NMIException_Handler(void)
 
 __WEAK void HardFault_Handler(void)
 {
-    #if 0
     __asm (
         "MRS R0, CONTROL\n"
         "TST R0, #2\n"
@@ -135,7 +134,6 @@ __WEAK void HardFault_Handler(void)
         "LDR R1, =SysLib_FaultHandler\n"
         "BX R1\n"
     );
-    #endif
 }
 
 void MemManage_Handler(void)        {while(true){}}

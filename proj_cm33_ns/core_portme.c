@@ -259,15 +259,6 @@ portable_init(core_portable *p, int *argc, char *argv[])
     Cy_SysClk_DpllLpEnable(0, 10000u);
     Cy_SysClk_ClkHfSetDivider(0,CY_SYSCLK_CLKHF_NO_DIVIDE);
 
-#else
-
-    /* Go to deep-sleep if not running the core benchmarking */
-    for (;;)
-    {
-        Cy_SysPm_CpuEnterDeepSleep(CY_SYSPM_WAIT_FOR_INTERRUPT);
-    }
-
-#endif /* BENCHMARK_CM33 */
 
     /* Initialize retarget-io to use the debug UART port */
     app_retarget_io_init();
@@ -298,6 +289,15 @@ portable_init(core_portable *p, int *argc, char *argv[])
         ee_printf("ERROR! Please define ee_u32 to a 32b unsigned type!\n");
     }
     p->portable_id = 1;
+#else
+
+    /* Go to deep-sleep if not running the core benchmarking */
+    for (;;)
+    {
+        Cy_SysPm_CpuEnterDeepSleep(CY_SYSPM_WAIT_FOR_INTERRUPT);
+    }
+
+#endif /* BENCHMARK_CM33 */
 }
 /* Function : portable_fini
         Target specific final code

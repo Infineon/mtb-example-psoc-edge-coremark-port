@@ -99,7 +99,7 @@ void Cy_RuntimeInit(void)
 
 __asm(".global SysLib_FaultHandler\n");
 
-void SysLib_FaultHandler(uint32_t const *faultStackAddr)
+__attribute__((used)) void SysLib_FaultHandler(uint32_t const *faultStackAddr)
 {
     Cy_SysLib_FaultHandler(faultStackAddr);
 }
@@ -116,7 +116,6 @@ void NMIException_Handler(void)
 
 __WEAK void HardFault_Handler(void)
 {
-    #if 0
     __asm (
         "MRS R0, CONTROL\n"
         "TST R0, #2\n"
@@ -126,12 +125,10 @@ __WEAK void HardFault_Handler(void)
         "LDR R1, =SysLib_FaultHandler\n"
         "BX R1\n"
     );
-    #endif
 }
 
 void MemManage_Handler(void)
 {
-    #if 0
     __asm (
         "MRS R0, CONTROL\n"
         "TST R0, #2\n"
@@ -140,12 +137,10 @@ void MemManage_Handler(void)
         "MRSNE R0, PSP\n"
         "B SysLib_FaultHandler\n"
     );
-    #endif
 }
 
 void BusFault_Handler(void)
 {
-    #if 0
     __asm (
         "MRS R0, CONTROL\n"
         "TST R0, #2\n"
@@ -154,11 +149,9 @@ void BusFault_Handler(void)
         "MRSNE R0, PSP\n"
         "B SysLib_FaultHandler\n"
     );
-    #endif
 }
 void UsageFault_Handler(void)
 {
-    #if 0
     __asm (
         "MRS R0, CONTROL\n"
         "TST R0, #2\n"
@@ -167,7 +160,6 @@ void UsageFault_Handler(void)
         "MRSNE R0, PSP\n"
         "B SysLib_FaultHandler\n"
     );
-    #endif
 }
 
 __WEAK void SVC_Handler(void)       {Cy_SysLib_ProcessingFault();}
